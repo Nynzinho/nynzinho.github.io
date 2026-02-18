@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Modo Hacker - Aprender a Programar</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: #00ff00;
+    font-family: "Courier New", monospace;
+    overflow: hidden;
+}
+
+#terminal {
+    padding: 40px;
+    font-size: 18px;
+    white-space: pre-line;
+}
+
+.cursor {
+    display: inline-block;
+    width: 10px;
+    background: #00ff00;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+.glow {
+    text-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00;
+}
+</style>
+
+</head>
+<body>
+
+<div id="terminal" class="glow"></div><span class="cursor"></span>
+
+<script>
+const text = `
+> Iniciando sistema...
+> Acesso autorizado.
+> Carregando módulo: APRENDER A PROGRAMAR...
+
+Aprender a programar é como hackear o próprio futuro.
+Você começa sem entender os códigos,
+mas cada erro é uma pista para evoluir.
+
+Status do aprendiz:
+- Primeiros códigos em HTML ✔
+- Estilização com CSS ✔
+- Explorando JavaScript...
+
+DICAS SECRETAS (Sem Login Necessário):
+1. Pratique todos os dias.
+2. Crie pequenos projetos.
+3. Estude lógica.
+4. Não tema os erros.
+5. Aprenda fazendo.
+
+> Missão: Evoluir 1% por dia.
+> Sistema pronto.
+`;
+
+let i = 0;
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("terminal").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 30);
+    }
+}
+
+typeWriter();
+</script>
+
+</body>
+</html>
